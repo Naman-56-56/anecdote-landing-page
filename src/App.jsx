@@ -29,11 +29,10 @@ function App() {
   return (
     <div className="app-container">
       <div className="overlay"></div>
+      <header className="top-header">
+        <h1 className="brand-name">anecdote</h1>
+      </header>
       <div className="content">
-        <header>
-          <h1 className="brand-name">anecdote</h1>
-        </header>
-
         <main>
           <div className="hero-text">
             <p>Welcome to the Tarot Club</p>
