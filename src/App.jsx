@@ -64,7 +64,7 @@ function App() {
           {message && <p className={`message ${status}`}>{message}</p>}
         </main>
       </div>
-      <footer className="footer">© 2026 anecdote</footer>
+      <footer className="footer">© 2026 anecdote. All Rights Reserved.</footer>
     </div>
   )
 }
