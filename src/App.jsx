@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { supabase } from './lib/supabase'
+import BrandStatement from './components/BrandStatement'
+import FeatureImage from './components/FeatureImage'
+import HeroSection from './components/HeroSection'
+import WaitlistForm from './components/WaitlistForm'
 import './App.css'
 
 function App() {
@@ -27,43 +31,47 @@ function App() {
   }
 
   return (
-    <div className="app-container">
-      <div className="overlay"></div>
-      <header className="top-header">
-        <h1 className="brand-name">anecdote</h1>
-      </header>
-      <div className="content">
-        <main>
-          <div className="hero-text">
-            <p>Welcome to the Tarot Club</p>
-            <p>Five pieces. Each one a card.</p>
-            <p>Each card a story.</p>
-            <p className="highlight">Dropping early March.</p>
-          </div>
+    <div className="app-shell">
+      <HeroSection
+        email={email}
+        onEmailChange={setEmail}
+        onSubmit={handleSubmit}
+        status={status}
+        message={message}
+      />
 
-          <div className="signup-container">
-            <h2 className="signup-header">Sign up for early access</h2>
-            <form onSubmit={handleSubmit} className="signup-form">
-              <div className="input-group">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  disabled={status === 'submitting' || status === 'success'}
-                />
-                <button type="submit" disabled={status === 'submitting' || status === 'success'}>
-                  {status === 'submitting' ? 'Joining...' : '→'}
-                </button>
-              </div>
-            </form>
-          </div>
+      <main>
+        <BrandStatement />
+        <FeatureImage />
 
-          {message && <p className={`message ${status}`}>{message}</p>}
-        </main>
-      </div>
-      <footer className="footer">© 2026 anecdote. All Rights Reserved.</footer>
+        <section className="cta-section fade-in fade-in-delay-3" aria-label="Final waitlist call to action">
+          <div className="page-width cta-layout">
+            <div className="cta-copy">
+              <p className="section-kicker">Join the waitlist</p>
+              <h2>Be first into the room when the collection opens.</h2>
+              <p>
+                Enter your email for early access to the launch, editorial notes, and release
+                timing.
+              </p>
+            </div>
+
+            <WaitlistForm
+              email={email}
+              onEmailChange={setEmail}
+              onSubmit={handleSubmit}
+              status={status}
+              message={message}
+              title="Private list access"
+              description="Minimal updates. First access. No noise."
+              buttonLabel="Join the waitlist"
+              inputLabel="cta-email"
+              className="cta-form"
+            />
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">© 2026 anecdote. All Rights Reserved.</footer>
     </div>
   )
 }
